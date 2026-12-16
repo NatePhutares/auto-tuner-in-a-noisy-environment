@@ -9,7 +9,7 @@ The project has two parts that implement the same algorithm:
 | [`python_prototype/`](python_prototype) | Reference implementation and evaluation (NumPy/SciPy). The algorithm was designed and tested here first. |
 | [`autotuner_f446re/`](autotuner_f446re) | STM32CubeIDE firmware: the C port of `autotuner.py`, plus a laptop receiver and a PC test kit that checks the C code against Python. |
 
-![OLED screen](autotuner_f446re/oled_preview.png)
+![Hardware setup](docs/hardware_setup.jpg)
 
 ---
 
