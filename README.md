@@ -72,17 +72,15 @@ Useful options: `--scale major --key G`, `--retune 0.05` (retune time in seconds
 
 ### Tests and evaluation
 
-There are three scripts, and they answer different questions:
+There are two scripts, and they answer different questions:
 
 | Script | Question | Output |
 |---|---|---|
 | `selftest.py` | **Is it correct?** Does each block do what the design says? | PASS/FAIL per check |
 | `evaluate.py` | **How well does it work in noise?** And does the band-pass help? | metrics, tables, figures |
-| `gate_eval.py` | How well does the pause gate keep voice and reject noise? | table |
 
 - **`selftest.py`** is a list of pass/fail checks with fixed thresholds. Most checks test one block at a time, using inputs whose correct answer is known exactly: pure tones, a fixed MIDI sequence, digital silence. Examples: the band-pass is −3 dB at 75 Hz and 1 kHz, the detector is within 5 cents from 82 to 990 Hz, hysteresis holds the note, streaming output equals offline output, the out-of-range flag turns on after 6 hops, and the OLED text fits. No noise is added. These are also the checks to repeat on the C port, so run them after every code change.
 - **`evaluate.py`** is an experiment, not a pass/fail test. It mixes the test signal with 4 noise types (white, pink, fan + hum, babble) at 5 levels (clean, 20, 10, 0, −5 dB SNR) over several random seeds. Then it runs the detection path with and without the band-pass and measures RPA, MAE, note accuracy, false alarms, octave errors and the SNR gain of the filter. It covers the detection path only (pitch, note, voicing), not the shifted audio.
-- **`gate_eval.py`** runs the full pipeline with the old gate and with the SNR gate. It reports how much of the voice is kept and how often the gate opens on noise alone.
 
 ```bash
 cd python_prototype
@@ -90,7 +88,6 @@ python selftest.py                                          # synthetic phrase /
 python selftest.py --wav wav_files/introduce.wav            # pipeline checks (6-8) on a real recording
 python evaluate.py                                          # synthetic phrase, exact F0 -> results/
 python evaluate.py --wav wav_files/introduce.wav --seeds 5  # real recording -> results/introduce/
-python gate_eval.py wav_files/introduce.wav                 # pause gate -> table on stdout
 ```
 
 **Real recordings (`--wav`).** A recording has no exact pitch truth, so `wav_reference.py` computes a reference with pYIN (librosa). pYIN is a different algorithm from the prototype's correlogram. The intended note is the nearest note to that reference. In this mode, "clean" means the file as recorded, including its own room noise, and false alarms are counted on its noise-only frames. In `selftest.py --wav`, the block checks (sections 1–5) stay the same. The pipeline checks measure the input and output pitch with pYIN, because a lowered voice drops below the detector's 80 Hz floor.
@@ -194,7 +191,6 @@ On the recording as it is, the MAE is 13.8 cents and note accuracy is 0.93. The 
 │   ├── synth.py             synthetic voice + noise generators
 │   ├── selftest.py          pass/fail checks against the design (also for the C port)
 │   ├── wav_reference.py     pYIN reference pitch for real recordings (--wav)
-│   ├── gate_eval.py         pause-gate evaluation
 │   ├── playback.py          audio output helper
 │   ├── results/             evaluation figures and tables (results/introduce/ = introduce.wav)
 │   └── wav_files/           sample recordings
