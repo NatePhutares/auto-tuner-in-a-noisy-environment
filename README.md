@@ -1,3 +1,5 @@
+
+https://github.com/user-attachments/assets/af03041a-d435-4f17-ae4e-9cf3c61bb7f3
 # Auto-Tuner in a Noisy Environment
 
 A real-time vocal pitch corrector that runs on an **STM32F446RE** (NUCLEO-F446RE). It is built to keep working when the room is noisy. A digital MEMS microphone feeds a streaming DSP pipeline that suppresses noise, detects pitch, snaps it to a note and shifts the voice with LPC-based TD-PSOLA. The tuned audio is streamed to a laptop over UART, and an OLED shows the current mode, target and the note being sung.
@@ -11,9 +13,11 @@ The project has two parts that implement the same algorithm:
 
 ![Hardware setup](docs/hardware_setup.jpg)
 
+### Demo (sound on)
 
-Uploading demo_video.mp4…
+The audio is the tuned output recorded on the laptop by `rx_audio.py`. NEAREST mode first, then FIXED mode with the target set to C5.
 
+https://github.com/user-attachments/assets/bf6ae532-6f83-438d-ba0b-568567d8ec03
 
 ---
 
