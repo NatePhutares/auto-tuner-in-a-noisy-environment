@@ -11,6 +11,10 @@ The project has two parts that implement the same algorithm:
 
 ![Hardware setup](docs/hardware_setup.jpg)
 
+
+Uploading demo_video.mp4…
+
+
 ---
 
 ## Pipeline
